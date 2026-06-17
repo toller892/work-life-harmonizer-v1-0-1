@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="职场微观自愈与效率协同舱，本地私有化的专注与休息循环工具。"
+    />
+    <title>Work-Life Harmonizer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Work-Life Harmonizer</h1>
+            <p>职场微观自愈与效率协同舱</p>
+          </div>
+        </div>
+        <div class="status-stack" aria-live="polite">
+          <span class="state-pill" id="statePill">专注 WORK</span>
+          <span class="cycle-pill" id="cyclePill">今日 0 轮</span>
+        </div>
+      </header>
+
+      <main class="shell">
+        <section class="stage" aria-labelledby="timerTitle">
+          <div class="coin-layer" id="coinLayer" aria-hidden="true"></div>
+          <div class="timer-wrap">
+            <div class="progress-orb" id="progressOrb">
+              <div class="time-block">
+                <span class="mode-kicker" id="timerTitle">专注周期</span>
+                <strong id="timeDisplay">25:00</strong>
+                <span id="timerCaption">保持节奏，不急于回应一切。</span>
+              </div>
+            </div>
+            <div class="earning-hud" aria-live="polite">
+              <span id="earningState">待机攒气</span>
+              <strong id="earningAmount">¥0.00</strong>
+              <label>
+                <span>月薪</span>
+                <input id="salaryInput" type="number" min="0" max="999999" step="100" value="12000" />
+              </label>
+              <em id="earningRate">约 ¥0.02 / 秒</em>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="icon-btn primary" id="toggleTimer" type="button" aria-label="启动">
+              <span aria-hidden="true">▶</span>
+              <b>启动</b>
+            </button>
+            <button class="icon-btn" id="resetTimer" type="button" aria-label="重置">
+              <span aria-hidden="true">↺</span>
+              <b>重置</b>
+            </button>
+            <button class="icon-btn" id="skipTimer" type="button" aria-label="切换">
+              <span aria-hidden="true">↷</span>
+              <b>切换</b>
+            </button>
+            <button class="icon-btn" id="focusView" type="button" aria-label="沉浸">
+              <span aria-hidden="true">⛶</span>
+              <b>沉浸</b>
+            </button>
+          </div>
+
+          <div class="settings-grid" aria-label="周期设置">
+            <label>
+              <span>专注</span>
+              <input id="workMinutes" type="number" min="1" max="120" step="1" value="25" />
+              <em>min</em>
+            </label>
+            <label>
+              <span>休息</span>
+              <input id="restMinutes" type="number" min="1" max="60" step="1" value="5" />
+              <em>min</em>
+            </label>
+            <div class="preset-group" role="group" aria-label="预设">
+              <button type="button" class="preset is-active" data-work="25" data-rest="5">25/5</button>
+              <button type="button" class="preset" data-work="50" data-rest="10">50/10</button>
+              <button type="button" class="preset" data-work="90" data-rest="15">90/15</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side">
+          <section class="panel ritual-panel" aria-labelledby="ritualTitle">
+            <div class="panel-head">
+              <h2 id="ritualTitle">电子木鱼</h2>
+              <span id="meritCount">功德 0</span>
+            </div>
+            <button class="woodfish" id="woodfishButton" type="button" aria-label="敲木鱼">
+              <span class="woodfish-body" aria-hidden="true"></span>
+              <b>敲一下</b>
+            </button>
+            <div class="ritual-foot">
+              <span id="fishHits">今日 0 响</span>
+              <output id="ritualLine">KPI 罪孽 -1</output>
+            </div>
+          </section>
+
+          <section class="panel vibe-panel" aria-labelledby="vibeTitle">
+            <div class="panel-head">
+              <h2 id="vibeTitle">牛马热度台</h2>
+              <span id="worksona">脆皮省电人</span>
+            </div>
+            <div class="vibe-grid">
+              <label class="offwork-card">
+                <span>下班</span>
+                <input id="offworkTime" type="time" value="18:00" />
+                <strong id="offworkCountdown">--:--:--</strong>
+              </label>
+              <div class="ticket-card">
+                <span>回血券</span>
+                <strong id="ticketCount">0 张</strong>
+                <button class="mini-btn" id="useTicket" type="button">使用</button>
+              </div>
+            </div>
+            <div class="vibe-actions">
+              <button class="mini-btn" id="rageButton" type="button">发疯一下</button>
+              <button class="mini-btn" id="statusButton" type="button">换人设</button>
+              <button class="mini-btn" id="luckButton" type="button">抽玄学</button>
+              <button class="mini-btn" id="bossToggle" type="button">老板键</button>
+            </div>
+            <output id="vibeLine">今天先活着，然后再谈效率。</output>
+          </section>
+
+          <section class="panel breathe-panel" aria-labelledby="breatheTitle">
+            <div class="panel-head">
+              <h2 id="breatheTitle">战术呼吸</h2>
+              <span id="breathCounter">4-4-4</span>
+            </div>
+            <div class="canvas-frame breathing-frame">
+              <canvas id="breathCanvas" width="420" height="420" aria-label="呼吸气泡"></canvas>
+              <div class="breath-readout" aria-live="polite">
+                <strong id="breathPhase">吸气</strong>
+                <span id="breathSeconds">4</span>
+              </div>
+            </div>
+            <button class="wide-btn" id="toggleBreath" type="button">开始训练</button>
+          </section>
+
+          <section class="panel wheel-panel" aria-labelledby="wheelTitle">
+            <div class="panel-head">
+              <h2 id="wheelTitle">物理决策轮盘</h2>
+              <span id="wheelState">待命</span>
+            </div>
+            <div class="wheel-layout">
+              <div class="wheel-play">
+                <div class="wheel-library">
+                  <label for="wheelPresetSelect">转盘库</label>
+                  <select id="wheelPresetSelect" aria-label="转盘预设"></select>
+                </div>
+                <div class="canvas-frame wheel-frame">
+                  <canvas id="wheelCanvas" width="480" height="360" aria-label="决策轮盘"></canvas>
+                </div>
+                <div class="wheel-actions">
+                  <button class="wide-btn" id="spinWheel" type="button">转动轮盘</button>
+                  <output id="wheelResult">视力护理 · 颈椎拉伸 · 呼吸练习 · 水分补给</output>
+                </div>
+              </div>
+              <div class="wheel-editor" aria-label="轮盘选项编辑">
+                <form class="wheel-add" id="wheelAddForm">
+                  <input id="wheelNewOption" type="text" maxlength="24" placeholder="新增选项" autocomplete="off" />
+                  <button class="mini-btn primary" type="submit">添加</button>
+                </form>
+                <div class="wheel-list-head">
+                  <span id="wheelCount">0 项</span>
+                  <button class="mini-btn" id="restoreWheelPreset" type="button">重载预设</button>
+                </div>
+                <div class="wheel-option-list" id="wheelOptionList"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel stats-panel" aria-labelledby="statsTitle">
+            <div class="panel-head">
+              <h2 id="statsTitle">今日记录</h2>
+              <span id="storageState">本地</span>
+            </div>
+            <dl class="stats-list">
+              <div>
+                <dt>专注完成</dt>
+                <dd id="workDone">0</dd>
+              </div>
+              <div>
+                <dt>休息完成</dt>
+                <dd id="restDone">0</dd>
+              </div>
+              <div>
+                <dt>专注累计</dt>
+                <dd id="focusTime">0m</dd>
+              </div>
+              <div>
+                <dt>休息累计</dt>
+                <dd id="restTime">0m</dd>
+              </div>
+            </dl>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="privacy-bar">
+        <span class="privacy-dot" aria-hidden="true"></span>
+        <strong>数据 0% 上传</strong>
+        <span>IndexedDB 物理沙盒存储 · 网络请求全局锁定</span>
+      </footer>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
